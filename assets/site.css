@@ -421,25 +421,28 @@ ul.checklist { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; ga
 .moment ul, .moment ol { padding-left: 1.2rem; margin: .2rem 0 .8rem; }
 .moment li { margin-bottom: .3rem; }
 
-/* Gezamenlijke tijdlijn: momenten per jaar gegroepeerd, schuifbaar */
-.tl-balk.gegroepeerd { display: block; padding: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.4) transparent; }
+/* Gezamenlijke tijdlijn: één rij per jaar, semesters met een eigen lijn */
+.tl-balk.gegroepeerd { display: flex; flex-direction: column; gap: 1.1rem; padding: 0; }
 .tl-balk.gegroepeerd::before { display: none; }
-.tl-spoor { position: relative; display: flex; gap: 1.4rem; min-width: max-content; padding: 0 .5rem .6rem; }
-.tl-spoor .lijn, .tl-spoor .vul { position: absolute; top: calc(1.9rem + 13px); height: 4px; border-radius: 4px; }
-.tl-spoor .lijn { background: rgba(255,255,255,.35); }
-.tl-spoor .vul { background: #fff; transition: width .45s ease; }
-.tl-groep { flex: 1 0 auto; display: flex; flex-direction: column; gap: .6rem; }
-.tl-groep + .tl-groep { border-left: 2px dashed rgba(255,255,255,.35); padding-left: 1.4rem; }
-.tl-groepnaam { height: 1.3rem; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; white-space: nowrap; }
-.tl-stippen { display: flex; gap: .4rem; }
-.tl-balk.gegroepeerd .tl-stip { flex: 1 0 92px; width: 92px; align-items: center; text-align: center; }
+.tl-jaar { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: start; gap: 1rem; }
+.tl-jaar + .tl-jaar { border-top: 2px dashed rgba(255,255,255,.4); padding-top: 1.1rem; }
+.tl-jaarnaam { display: flex; flex-direction: column; gap: .15rem; background: var(--gras); color: var(--hal); border-radius: 14px; padding: .55rem .75rem; margin-top: 1.3rem; }
+.tl-jaarnaam strong { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.25rem; line-height: 1; }
+.tl-jaarnaam span { font-size: .72rem; font-weight: 700; }
+.tl-rij { display: flex; gap: 1rem; overflow-x: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.4) transparent; padding-bottom: .4rem; }
+.tl-groep { flex: 0 0 auto; display: flex; flex-direction: column; gap: .5rem; }
+.tl-groep + .tl-groep { border-left: 2px dashed rgba(255,255,255,.5); padding-left: 1rem; }
+.tl-groepnaam { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; white-space: nowrap; height: .9rem; }
+.tl-stippen { position: relative; display: flex; gap: .3rem; }
+.tl-stippen::before { content: ""; position: absolute; left: 42px; right: 42px; top: 13px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.55); }
+.tl-balk.gegroepeerd .tl-stip { flex: 0 0 84px; width: 84px; align-items: center !important; text-align: center !important; }
 .tl-balk.gegroepeerd .tl-stip .t { max-width: 11ch; }
+.tl-balk.gegroepeerd .tl-stip .dt:empty { display: none; }
 @media (max-width: 700px) {
-  .tl-balk.gegroepeerd { scroll-snap-type: none; }
-  .tl-balk.gegroepeerd .tl-stip { flex-basis: 84px; width: 84px; }
+  .tl-jaar { grid-template-columns: 1fr; gap: .5rem; }
+  .tl-jaarnaam { flex-direction: row; align-items: baseline; gap: .5rem; margin-top: 0; justify-self: start; padding: .35rem .7rem; }
+  .tl-jaarnaam strong { font-size: 1.05rem; }
+  .tl-balk.gegroepeerd .tl-stip { flex-basis: 78px; width: 78px; }
+  .tl-stippen::before { left: 39px; right: 39px; }
 }
 .moment .bron { margin-top: 1.2rem; font-size: .9rem; font-weight: 600; }
-.tl-balk.gegroepeerd .tl-stip .dt { min-height: .9rem; }
-.tl-balk.gegroepeerd .tl-stip { flex-basis: 84px; width: 84px; }
-.tl-spoor { gap: 1rem; }
-.tl-groep + .tl-groep { padding-left: 1rem; }

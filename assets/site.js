@@ -143,17 +143,22 @@ const NAV = [
     balk.className = "tl-balk";
     const stipHtml = (m, i) =>
       `<button class="tl-stip" data-i="${i}"><span class="rond"></span><span class="dt">${m.dataset.datum || ""}</span><span class="t">${m.dataset.titel || m.querySelector("h2")?.textContent || "Moment " + (i + 1)}</span></button>`;
-    if (momenten.some((m) => m.dataset.groep)) {
-      /* Momenten per jaar groeperen, in een balk die je opzij kunt schuiven */
-      const groepen = [];
+    if (momenten.some((m) => m.dataset.jaar)) {
+      /* Eén rij per jaar, daarin een blok per semester met een eigen lijn */
+      const jaren = [];
       momenten.forEach((m, i) => {
-        const g = m.dataset.groep || "";
-        if (!groepen.length || groepen[groepen.length - 1].naam !== g) groepen.push({ naam: g, html: [] });
-        groepen[groepen.length - 1].html.push(stipHtml(m, i));
+        const [jaar, schooljaar] = (m.dataset.jaar || "").split("|");
+        let j = jaren[jaren.length - 1];
+        if (!j || j.jaar !== jaar) jaren.push(j = { jaar, schooljaar, groepen: [] });
+        let g = j.groepen[j.groepen.length - 1];
+        if (!g || g.naam !== m.dataset.groep) j.groepen.push(g = { naam: m.dataset.groep || "", html: [] });
+        g.html.push(stipHtml(m, i));
       });
       balk.classList.add("gegroepeerd");
-      balk.innerHTML = '<div class="tl-spoor"><div class="lijn"></div><div class="vul"></div>' + groepen.map((g) =>
-        `<div class="tl-groep"><span class="tl-groepnaam">${g.naam}</span><div class="tl-stippen">${g.html.join("")}</div></div>`).join("") + "</div>";
+      balk.innerHTML = jaren.map((j) =>
+        `<div class="tl-jaar"><div class="tl-jaarnaam"><strong>${j.jaar}</strong><span>${j.schooljaar || ""}</span></div><div class="tl-rij">` +
+        j.groepen.map((g) => `<div class="tl-groep"><span class="tl-groepnaam">${g.naam}</span><div class="tl-stippen">${g.html.join("")}</div></div>`).join("") +
+        `</div></div>`).join("");
     } else {
       balk.innerHTML = '<div class="vul"></div>' + momenten.map(stipHtml).join("");
     }
@@ -171,20 +176,15 @@ const NAV = [
       stippen.forEach((s, j) => { s.classList.toggle("actief", j === huidig); s.classList.toggle("later", j > huidig); });
       const a = stippen[0].querySelector(".rond").getBoundingClientRect(), b = stippen[huidig].querySelector(".rond").getBoundingClientRect();
       const vul = balk.querySelector(".vul");
-      if (balk.classList.contains("gegroepeerd")) {
-        const z = stippen[stippen.length - 1].querySelector(".rond").getBoundingClientRect(), sp = balk.querySelector(".tl-spoor").getBoundingClientRect();
-        const lijn = balk.querySelector(".lijn");
-        lijn.style.left = vul.style.left = (a.left - sp.left + a.width / 2) + "px";
-        lijn.style.width = (z.left - a.left) + "px";
-      }
-      vul.style.width = (b.left - a.left) + "px";
+      if (vul) vul.style.width = (b.left - a.left) + "px";
       nav.querySelector("span").textContent = `${huidig + 1} / ${momenten.length}`;
       nav.querySelector('[data-stap="-1"]').disabled = huidig === 0;
       nav.querySelector('[data-stap="1"]').disabled = huidig === momenten.length - 1;
-      if (momenten[huidig].id) history.replaceState(null, "", "#" + momenten[huidig].id);
-      if (balk.scrollWidth > balk.clientWidth) {
-        const br = balk.getBoundingClientRect();
-        balk.scrollTo({ left: balk.scrollLeft + b.left - br.left - balk.clientWidth / 2, behavior: scroll ? "smooth" : "auto" });
+      if (scroll && momenten[huidig].id) history.replaceState(null, "", "#" + momenten[huidig].id);
+      const rij = stippen[huidig].closest(".tl-rij") || balk;
+      if (rij.scrollWidth > rij.clientWidth) {
+        const rr = rij.getBoundingClientRect();
+        rij.scrollTo({ left: rij.scrollLeft + b.left - rr.left - rij.clientWidth / 2, behavior: scroll ? "smooth" : "auto" });
       }
     };
     stippen.forEach((s, i) => s.addEventListener("click", () => toon(i, true)));
