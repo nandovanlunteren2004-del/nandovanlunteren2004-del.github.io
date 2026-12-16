@@ -414,3 +414,9 @@ ul.checklist { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; ga
 .seizoensbalk .subs a:hover { color: var(--veld); }
 .seizoensbalk .subs a.actief { color: var(--veld); background: #e5ecfb; }
 @media (max-width: 600px) { .seizoensbalk { top: 50px; } }
+.moment .terugblik { background: var(--papier); border-left: 5px solid var(--keeper); border-radius: 12px; padding: .9rem 1.1rem; margin: 0 0 1rem; }
+.moment .terugblik h4 { margin-top: 0; }
+.moment .terugblik p { font-size: .93rem; }
+.moment .terugblik .links { margin: 0; font-size: .85rem; }
+.moment ul, .moment ol { padding-left: 1.2rem; margin: .2rem 0 .8rem; }
+.moment li { margin-bottom: .3rem; }
