@@ -24,8 +24,7 @@ const NAV = [
     { titel: "Ontwikkeldoelen en ontwikkelplan", url: "jaar-2/ontwikkelplan.html" },
   ]},
   { titel: "Jaar 3", url: "jaar-3/index.html", sub: [
-    { titel: "Staafdiagram", url: "jaar-3/staafdiagram.html" },
-    { titel: "SWOT-analyse", url: "jaar-3/swot.html" },
+    { titel: "SWOT en staafdiagram", url: "jaar-3/swot.html" },
     { titel: "Ontwikkelplan", url: "jaar-3/ontwikkelplan.html" },
     { titel: "Personal Brand", url: "jaar-3/personal-brand.html" },
     { titel: "Verantwoording", url: "jaar-3/verantwoording.html" },
