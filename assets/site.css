@@ -251,7 +251,7 @@ ul.checklist { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; ga
 
 /* Tijdlijn jaar 3 */
 .tijdlijn { list-style: none; padding: 0; margin: 2rem 0; position: relative; }
-.tijdlijn::before { content: ""; position: absolute; left: 13px; top: 0; bottom: 0; width: 4px; border-radius: 4px; background: repeating-linear-gradient(var(--veld) 0 14px, transparent 14px 22px); }
+.tijdlijn::before { content: ""; position: absolute; left: 18px; top: 0; bottom: 0; width: 4px; border-radius: 4px; background: repeating-linear-gradient(var(--veld) 0 14px, transparent 14px 22px); }
 .tijdlijn > li { position: relative; padding: 0 0 2rem 3rem; }
 .tijdlijn > li::before { content: ""; position: absolute; left: 3px; top: .25rem; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 5px solid var(--veld); }
 .tijdlijn > li.mijlpaal::before { border-color: var(--gras); background: var(--hal); }
