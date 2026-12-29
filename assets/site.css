@@ -72,6 +72,7 @@ h1, h2, h3, h4 { font-family: var(--font-kop); line-height: 1.15; letter-spacing
   opacity: 0; visibility: hidden; transform: translateY(6px); transition: .18s ease;
 }
 .menu > li:hover .submenu, .menu > li:focus-within .submenu { opacity: 1; visibility: visible; transform: none; }
+.menu > li:last-child .submenu { left: auto; right: 0; }
 .submenu a { display: block; padding: .45rem .7rem; border-radius: 9px; color: var(--inkt); text-decoration: none; font-size: .93rem; }
 .submenu a:hover, .submenu a.actief { background: var(--papier); color: var(--veld); }
 .menu-knop { display: none; background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; }
@@ -167,11 +168,6 @@ a.kaart:hover { transform: translateY(-4px); box-shadow: var(--schaduw); border-
 .knop.licht { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 .hero .foto { position: relative; }
 .hero .foto img { border-radius: 28px; transform: rotate(2deg); box-shadow: 0 30px 60px rgba(0,0,0,.35); aspect-ratio: 4/5; object-fit: cover; width: 100%; }
-.hero .foto::after {
-  content: "#1 keeper"; position: absolute; left: -18px; bottom: 28px;
-  background: var(--oranje); color: #fff; font-family: var(--font-kop); font-weight: 800;
-  padding: .5rem .9rem; border-radius: 12px; transform: rotate(-4deg); box-shadow: var(--schaduw);
-}
 @media (max-width: 860px) { .hero .inner { grid-template-columns: 1fr; } .hero .foto { max-width: 420px; } }
 
 .seizoenen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: -2.5rem; position: relative; }
@@ -232,17 +228,26 @@ ul.checklist { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; ga
 .checklist li.gedaan .vink::after { content: "✓"; color: var(--hal); font-weight: 900; }
 .checklist a { font-weight: 700; text-decoration: none; }
 
-/* SWOT */
-.swot { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
-@media (max-width: 700px) { .swot { grid-template-columns: 1fr; } }
-.swot > div { background: #fff; border-radius: var(--radius); padding: 1.2rem 1.4rem; border-top: 6px solid var(--veld); box-shadow: 0 2px 0 var(--rand); }
-.swot .s { border-top-color: var(--gras); }
-.swot .w { border-top-color: var(--oranje); }
-.swot .o { border-top-color: var(--keeper); }
-.swot .t { border-top-color: #9aa5bd; }
-.swot h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
-.swot ol { margin: 0; padding-left: 1.2rem; }
-.swot li { margin-bottom: .35rem; }
+/* SWOT: een ingevuld punt is <li><strong>Punt</strong> korte uitleg</li> */
+.swot { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1.5rem 0 3rem; }
+.swot > section { --k: var(--veld); --t: #fff; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--schaduw); }
+.swot .s { --k: var(--gras); --t: var(--hal); }
+.swot .w { --k: var(--oranje); --t: var(--hal); }
+.swot .o { --k: var(--keeper); --t: var(--hal); }
+.swot .t { --k: #c3ccdf; --t: var(--hal); }
+.swot header { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; background: var(--hal); color: #fff; border-bottom: 6px solid var(--k); }
+.swot .letter { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--k); color: var(--t); font-family: var(--font-kop); font-weight: 800; font-size: 1.8rem; }
+.swot header h3 { margin: 0; color: #fff; font-size: 1.3rem; }
+.swot header p { margin: .15rem 0 0; color: #c9d6f5; font-size: .88rem; line-height: 1.35; }
+.swot .soort { margin-left: auto; align-self: flex-start; padding: .15rem .6rem; border-radius: 999px; background: rgba(255,255,255,.14); font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.swot ol { list-style: none; counter-reset: punt; margin: 0; padding: .5rem 1.3rem .9rem; }
+.swot li { counter-increment: punt; position: relative; margin: 0; padding: .8rem 0 .8rem 2.6rem; border-bottom: 1px solid var(--rand); }
+.swot li:last-child { border-bottom: 0; }
+.swot li::before { content: counter(punt); position: absolute; left: 0; top: .75rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--k); color: var(--t); font-weight: 800; font-size: .85rem; }
+.swot li strong { display: block; }
+.swot li.leeg { color: var(--grijs); font-style: italic; }
+.swot li.leeg::before { background: #fff; box-shadow: inset 0 0 0 2px var(--k); color: var(--hal); font-style: normal; }
+@media (max-width: 760px) { .swot { grid-template-columns: 1fr; } }
 
 /* Tijdlijn jaar 3 */
 .tijdlijn { list-style: none; padding: 0; margin: 2rem 0; position: relative; }

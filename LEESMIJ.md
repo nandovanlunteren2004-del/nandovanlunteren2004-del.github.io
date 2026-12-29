@@ -20,7 +20,7 @@ Open `index.html` met een dubbelklik in je browser.
 ## Jaar 3 invullen
 - Oranje **Nog invullen**-blokken bevatten de vragen uit de studiehandleiding. Vervang zo'n blok (`<div class="invul">…</div>`) door je eigen tekst, bijvoorbeeld `<p>…</p>`.
 - Staafdiagram: vul in `jaar-3/staafdiagram.html` de cijfers in bij `"scores"`. `null` betekent nog niet ingevuld.
-- SWOT: vervang de `<li class="leeg">…</li>` door je eigen punten.
+- SWOT: vervang een `<li class="leeg">Nog invullen</li>` door `<li><strong>Jouw punt</strong> korte uitleg</li>`.
 - Checklist afvinken: in `jaar-3/index.html` wordt `<li>` dan `<li class="gedaan">`.
 
 ## Nieuwe pagina toevoegen

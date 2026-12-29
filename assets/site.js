@@ -24,13 +24,11 @@ const NAV = [
     { titel: "Ontwikkeldoelen en ontwikkelplan", url: "jaar-2/ontwikkelplan.html" },
   ]},
   { titel: "Jaar 3", url: "jaar-3/index.html", sub: [
-    { titel: "Persoonlijk profiel", url: "jaar-3/profiel.html" },
     { titel: "Staafdiagram", url: "jaar-3/staafdiagram.html" },
     { titel: "SWOT-analyse", url: "jaar-3/swot.html" },
     { titel: "Ontwikkelplan", url: "jaar-3/ontwikkelplan.html" },
     { titel: "Personal Brand", url: "jaar-3/personal-brand.html" },
     { titel: "Profilering", url: "jaar-3/profilering.html" },
-    { titel: "Leerteam", url: "jaar-3/leerteam.html" },
     { titel: "Verantwoording", url: "jaar-3/verantwoording.html" },
   ]},
 ];
@@ -202,7 +200,7 @@ const NAV = [
   const obs = "IntersectionObserver" in window && new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("zichtbaar"); obs.unobserve(e.target); }
   }), { threshold: .08 });
-  document.querySelectorAll(".kaart, .seizoen, figure, .invul, .swot > div, .tijdlijn > li").forEach((el) => {
+  document.querySelectorAll(".kaart, .seizoen, figure, .invul, .swot > section, .tijdlijn > li").forEach((el) => {
     if (!obs || el.closest(".moment")) return; el.classList.add("fade"); obs.observe(el);
   });
 })();
