@@ -259,7 +259,7 @@ ul.checklist { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; ga
 .tijdlijn h3 { margin: .1rem 0 .4rem; }
 
 /* Staafdiagram */
-#kwalificaties { scroll-margin-top: 130px; }
+#kwalificaties { scroll-margin-top: 130px; margin-top: 4rem; }
 .staaf { background: #fff; border-radius: var(--radius); padding: 1.5rem; box-shadow: 0 2px 0 var(--rand); margin: 1.5rem 0; }
 .staaf .legenda { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .88rem; margin-bottom: 1.2rem; }
 .staaf .legenda span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; background: var(--c); }
