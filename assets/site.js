@@ -28,7 +28,6 @@ const NAV = [
     { titel: "SWOT-analyse", url: "jaar-3/swot.html" },
     { titel: "Ontwikkelplan", url: "jaar-3/ontwikkelplan.html" },
     { titel: "Personal Brand", url: "jaar-3/personal-brand.html" },
-    { titel: "Profilering", url: "jaar-3/profilering.html" },
     { titel: "Verantwoording", url: "jaar-3/verantwoording.html" },
   ]},
 ];
