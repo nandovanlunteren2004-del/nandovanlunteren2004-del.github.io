@@ -52,10 +52,9 @@ h1, h2, h3, h4 { font-family: var(--font-kop); line-height: 1.15; letter-spacing
   display: flex; align-items: center; gap: .6rem;
   color: #fff; text-decoration: none; font-family: var(--font-kop); font-weight: 800; font-size: 1.15rem;
 }
-.logo .bal {
-  width: 30px; height: 30px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff 0 22%, var(--gras) 23% 100%);
-  box-shadow: 0 0 0 3px rgba(255,255,255,.15);
+.logo .portret {
+  width: 44px; height: 44px; border-radius: 50%; flex: none;
+  object-fit: cover; border: 2px solid var(--gras);
 }
 .menu { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
 .menu > li { position: relative; }
@@ -259,7 +258,7 @@ ul.checklist { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; ga
 .tijdlijn h3 { margin: .1rem 0 .4rem; }
 
 /* Staafdiagram */
-#kwalificaties { scroll-margin-top: 130px; margin-top: 4rem; }
+#kwalificaties { scroll-margin-top: 180px; margin-top: 4rem; }
 .staaf { background: #fff; border-radius: var(--radius); padding: 1.5rem; box-shadow: 0 2px 0 var(--rand); margin: 1.5rem 0; }
 .staaf .legenda { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .88rem; margin-bottom: 1.2rem; }
 .staaf .legenda span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; background: var(--c); }
@@ -409,7 +408,7 @@ ul.checklist { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; ga
 }
 
 /* Seizoensbalk */
-.seizoensbalk { background: #fff; border-bottom: 1px solid var(--rand); position: sticky; top: 54px; z-index: 40; }
+.seizoensbalk { background: #fff; border-bottom: 1px solid var(--rand); position: sticky; top: 66px; z-index: 40; }
 .seizoensbalk .inner { max-width: var(--max); margin: 0 auto; padding: .7rem 1.25rem; display: grid; gap: .55rem; }
 .seizoensbalk .jaren, .seizoensbalk .subs { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; }
 .seizoensbalk .jaren::-webkit-scrollbar, .seizoensbalk .subs::-webkit-scrollbar { display: none; }
@@ -419,7 +418,6 @@ ul.checklist { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; ga
 .seizoensbalk .subs a { padding: .25rem .7rem; font-size: .82rem; font-weight: 600; color: var(--grijs); }
 .seizoensbalk .subs a:hover { color: var(--veld); }
 .seizoensbalk .subs a.actief { color: var(--veld); background: #e5ecfb; }
-@media (max-width: 600px) { .seizoensbalk { top: 50px; } }
 .moment .terugblik { background: var(--papier); border-left: 5px solid var(--keeper); border-radius: 12px; padding: .9rem 1.1rem; margin: 0 0 1rem; }
 .moment .terugblik h4 { margin-top: 0; }
 .moment .terugblik p { font-size: .93rem; }

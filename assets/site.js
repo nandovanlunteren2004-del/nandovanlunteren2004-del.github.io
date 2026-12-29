@@ -47,7 +47,7 @@ const NAV = [
       return `<li${actief ? ' class="actief"' : ""}><a href="${root + item.url}">${item.titel}</a>${sub}</li>`;
     }).join("");
     header.outerHTML = `<header class="site-header"><div class="inner">
-      <a class="logo" href="${root}index.html"><span class="bal"></span>Nando van Lunteren</a>
+      <a class="logo" href="${root}index.html"><img class="portret" src="${root}assets/img/nando-rond.jpg" alt="" width="44" height="44">Nando van Lunteren</a>
       <button class="menu-knop" aria-label="Menu openen">☰</button>
       <ul class="menu">${items}</ul></div></header>`;
     document.querySelector(".menu-knop").addEventListener("click", () => document.querySelector(".menu").classList.toggle("open"));
